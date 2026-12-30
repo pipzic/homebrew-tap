@@ -1,0 +1,37 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ANALYTICS: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Put Homebrew into the PATH
+        if: runner.os == 'Linux'
+        run: echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+      - name: Use this commit as the tap
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/pipzic"
+          cp -R . "$(brew --repository)/Library/Taps/pipzic/homebrew-tap"
+      - run: brew trust --tap pipzic/tap
+      - run: brew style pipzic/tap
+      - run: brew audit --strict --online --tap pipzic/tap
+      - run: brew install pipzic/tap/offlap
+      - run: brew test pipzic/tap/offlap
