@@ -5,23 +5,23 @@ class Offlap < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/pipzic/offlap/releases/download/v0.1.3/offlap-darwin-arm64.tar.gz"
-      sha256 "398b6a202916025b6540adef7ceb2fa31e569b2e628349a716ca0119f8ea1bc6"
+      url "https://github.com/pipzic/offlap/releases/download/v0.1.5/offlap-darwin-arm64.tar.gz"
+      sha256 "2c1cac2abaeb2cef65e07e1e376da2684e274b8c4d345274d74cc979d92e5d38"
     end
     on_intel do
-      url "https://github.com/pipzic/offlap/releases/download/v0.1.3/offlap-darwin-amd64.tar.gz"
-      sha256 "800908885f0cdbc764c993a546cce419aa4a2735c2e4cc4c91678f49e1cc7d5d"
+      url "https://github.com/pipzic/offlap/releases/download/v0.1.5/offlap-darwin-amd64.tar.gz"
+      sha256 "ee98c5fc1c8dae4ace7b678ebd4cf3ee84f58f951d8f0d964bd8216b5056db4c"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/pipzic/offlap/releases/download/v0.1.3/offlap-linux-arm64.tar.gz"
-      sha256 "f4835ce92144ee234a523a102309ef7830f1c85da9f4f69b8e1bef564400e709"
+      url "https://github.com/pipzic/offlap/releases/download/v0.1.5/offlap-linux-arm64.tar.gz"
+      sha256 "08c921fc7fae07376adfc223d3978d91e3938a500e4286130fcd69d0acf43063"
     end
     on_intel do
-      url "https://github.com/pipzic/offlap/releases/download/v0.1.3/offlap-linux-amd64.tar.gz"
-      sha256 "9e668112f574a59c1ea96d752d734f751ac8c140e188fc28406ffa1d01e310f5"
+      url "https://github.com/pipzic/offlap/releases/download/v0.1.5/offlap-linux-amd64.tar.gz"
+      sha256 "734ee180ca9639e4177c4f4bffba8ad645320739a84feeb5224840c94180a583"
     end
   end
 
